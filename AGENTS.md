@@ -18,6 +18,7 @@ The homepage should give candidates and recruiters a clear first action. Priorit
 ### Reference Websites
 
 - **Candidzone** is the closest Qatar recruitment peer. Its homepage pairs a company introduction with separate job seeker and employer paths, then expands on services, sectors, and contact options. [Candidzone homepage](https://www.candidzone.net/)
+- **Meem Business Services** presents its services in plain language and explains the enquiry process in ordered steps. [Meem homepage](https://meembusiness.com/)
 - **Hays Middle East** shows how an employer can move from recruitment services to a dedicated workforce enquiry. [Hays employer enquiry](https://www.hays.ae/recruitment/recruit-now)
 - **Airswift Qatar** shows current vacancies by role, location, and contract type, with a candidate registration path for visitors who find no match. [Airswift Qatar jobs](https://www.airswift.com/candidates/qatar-jobs)
 - **Bayt Qatar** is a reference for keyword search, filters, and location on the Careers results page. [Bayt Qatar jobs](https://www.bayt.com/en/qatar/jobs/)
@@ -47,13 +48,11 @@ The plan has 11 sections, including two that depend on confirmed content, plus a
 
 ### Current Homepage
 
-The homepage renders thirteen main sections plus the photographic footer section. Add client stories when approved material is available. Talent Bridge is a multi-sector recruitment consultancy in Qatar. Represent employers and candidates across its twelve published departments. Use the supplied Talent Bridge for Consulting logo in the header and footer, with its bridge emblem as the favicon. The palette combines navy text, blue links, teal accents and white surfaces. Locally hosted Rethink Sans sets display headlines at weight 500 and body copy at 400. Edit shared theme variables at the top of `app/globals.css`. The split hero pairs role and sector search with a generated careers-event image, candidate shortcuts and an employer enquiry path. The company introduction uses an oval photographic gallery.
+The homepage introduces Talent Bridge as a Doha recruitment and staffing consultancy, then gives job seekers and employers separate routes. The section order is hero, audience links, company overview, services, industries, careers, staffing process and contact. Use the supplied Talent Bridge for Consulting logo in the header and footer, with its bridge emblem as the favicon. The palette combines navy, blue and teal with white and pale blue surfaces. Locally hosted Rethink Sans sets the type. Edit shared theme variables at the top of `app/globals.css`. The hero and company introduction use existing illustrative imagery. Add client stories when approved material is available.
 
-The directory at `#industries` features engineering, healthcare and hospitality photography alongside nine further departments. Keep the directory, search results and sector-specific CV tips aligned through `app/sectors.ts`. [Company recruitment departments](https://talentbridgeqatar.com/)
+The searchable directory at `#industries` covers all twelve departments and features engineering, healthcare and hospitality imagery. Keep the directory, search results and sector-specific CV advice aligned through `app/sectors.ts`. [Company recruitment departments](https://talentbridgeqatar.com/)
 
-The workplace gallery, interview guide and sample retail staffing brief live in `app/career-resources.tsx`. Their imagery lives in `public/images/workplaces/`. Job seekers have five in-page destinations in their dropdown and recruiters have four. The static vacancy section shows an empty state. Candidate and staffing enquiry links lead to the contact form at `#contact`. It prepares an email draft addressed to the published company inbox. The footer also offers phone contact. Confirm both contact details before launch. The legacy site currently returns an expiry notice. [Company contact page](https://talentbridgeqatar.com/pages/contact.html)
-
-The hero uses a CSS adaptation of Blur Fade retrieved from the Magic UI MCP server with a cached registry response. Motion honours the visitor’s reduced-motion setting. [Magic UI Blur Fade](https://magicui.design/docs/components/blur-fade)
+The expandable CV, interview and workplace guides and the sample staffing brief live in `app/career-resources.tsx`. The static vacancy section shows an empty state and the careers section offers a direct CV email link. The enquiry form at `#contact` prepares an email draft. `app/company-contact.ts` holds the contact details used throughout the homepage. Confirm both contact details before launch. The legacy site returned an expiry notice during earlier review. The hero entrance and the company image transition honour reduced motion. [Company contact page](https://talentbridgeqatar.com/pages/contact.html)
 
 ## Project Structure
 
@@ -65,6 +64,7 @@ TalentBridge is a Next.js App Router project using React, TypeScript, and Tailwi
 - `npm run dev` starts the development server at `http://localhost:3000`.
 - `npm run lint` runs ESLint. `npm run build` creates a production build, which `npm start` serves.
 - `docker compose up --build` starts the containerized development server using the external `devnet` network.
+- After changing `package-lock.json`, run `docker compose up -d --build --renew-anon-volumes web` to refresh the web container’s dependency and build-cache volumes.
 
 There is no automated test suite or coverage threshold configured. For code changes, run lint and build and verify the affected behavior. For UI changes, check responsive layouts, keyboard navigation, focus, and interaction states in Playwright.
 
@@ -109,6 +109,10 @@ Update this section automatically before finishing each project task. Add a date
 - 2026-12-05 — Added a clinical workplace gallery, interview preparation guide and illustrative ward staffing brief. Added four generated WebP images and updated audience navigation and footer links. Verified served image variants, search, dropdowns and homepage anchors. Lint, types and the isolated Webpack production build passed. The Playwright daemon exited before visual verification.
 
 - 2026-12-05 — Updated the entire public homepage to reflect all twelve company recruitment departments, including sector-specific roles and CV tips. Revised candidate and employer resources, menus, metadata and contact enquiry copy. Added five generated images for the careers-event hero, maritime, education and technology gallery and candidate interview. Verified role searches across all twelve sectors, image responses, navigation and anchor targets. Lint, TypeScript and an isolated Webpack production build passed. Playwright exited before desktop and mobile visual verification.
+
+- 2026-12-08 — Reworked the homepage using Candidzone’s separate audience paths and Meem’s service and enquiry structure. Reused the Talent Bridge brand and illustrative images, moved search to the twelve-sector directory, and grouped career guidance and the example staffing brief into disclosures. Added a direct CV email link and centralised contact details. ESLint and the Webpack production build with TypeScript passed. Playwright verified both journeys, keyboard focus and Escape, search results and the empty state, form validation, reduced motion, links, and images at 320, 390, 768, 1024 and 1440 px. Fixed overflow at tablet widths. Turbopack could not bind its CSS worker port and the design skill’s separate automated gate could not load the local preview.
+
+- 2026-12-08 — Restored the Docker development homepage on port 3000. The container’s anonymous dependency volume lacked `@ui-sdk/react/popover`. Switched the Docker build to `npm ci`, excluded host modules and build artifacts from the image context, and recreated the web service with fresh dependency and build-cache volumes. Confirmed module resolution in the new container and HTTP 200, working navigation and responsive layouts at five widths in Playwright. ESLint passed.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

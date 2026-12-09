@@ -1,68 +1,64 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { Icon } from "./icon-glyph";
-
 import { sectorId, sectors } from "./sectors";
 
 export function SectorSearch() {
   const [query, setQuery] = useState("");
+  const input = useRef<HTMLInputElement>(null);
 
   function search(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const value = String(
-      new FormData(event.currentTarget).get("role") ?? "",
-    ).trim();
-    setQuery(value);
-    if (!value) window.location.hash = "industries";
+    setQuery(input.current?.value.trim() ?? "");
   }
 
   const matches = query
     ? sectors.filter(({ name, roles }) =>
-        (name + " " + roles).toLowerCase().includes(query.toLowerCase()),
+        `${name} ${roles}`.toLowerCase().includes(query.toLowerCase()),
       )
     : [];
 
   return (
-    <div className="sector-search">
-      <form
-        role="search"
-        aria-label="Recruitment sectors"
-        action="#industries"
-        onSubmit={search}
-      >
-        <label className="sr-only" htmlFor="role-search">
+    <div
+      className="sector-search"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && query) {
+          setQuery("");
+          input.current?.focus();
+        }
+      }}
+    >
+      <form role="search" aria-label="Recruitment sectors" action="#industries" onSubmit={search}>
+        <label className="search-label">
           Search roles or sectors
+          <input
+            ref={input}
+            name="role"
+            type="search"
+            autoComplete="off"
+            placeholder="e.g. nurses…"
+            onChange={() => setQuery("")}
+          />
         </label>
-        <input
-          id="role-search"
-          name="role"
-          type="search"
-          autoComplete="off"
-          placeholder="Search roles or sectors…"
-          onChange={() => setQuery("")}
-        />
-        <button type="submit" className="button primary">
-          Find a sector <Icon name="arrow-right" />
-        </button>
+        <button type="submit" className="button primary">Search</button>
       </form>
-      <div aria-live="polite" aria-atomic="true">
-        {query && (
-          <div className="search-results">
-            <p>
-              {matches.length ? "Matching sectors" : "No matching sectors."}
-            </p>
+      <div className={query ? "search-results" : "sr-only"}>
+        <p role="status">
+          {query && (matches.length
+            ? `${matches.length} matching ${matches.length === 1 ? "sector" : "sectors"}`
+            : "No matching sectors. Try another role or browse the directory below.")}
+        </p>
+        {matches.length > 0 && (
+          <ul>
             {matches.map(({ name }) => (
-              <a href={"#" + sectorId(name)} key={name}>
-                {name} <Icon name="arrow-up-right" />
-              </a>
+              <li key={name}>
+                <a href={`#${sectorId(name)}`} onClick={() => setQuery("")}>
+                  {name} <Icon name="arrow-up-right" />
+                </a>
+              </li>
             ))}
-            {!matches.length && (
-              <a href="#industries">
-                Browse all sectors <Icon name="arrow-right" />
-              </a>
-            )}
-          </div>
+          </ul>
         )}
       </div>
     </div>

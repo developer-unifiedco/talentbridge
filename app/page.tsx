@@ -1,341 +1,237 @@
 import Image from "next/image";
 import { BrandLogo } from "./brand-logo";
-import {
-  WorkplaceGallery,
-  InterviewGuide,
-  StaffingBrief,
-} from "./career-resources";
+import { CvGuide, InterviewGuide, StaffingBrief, WorkplaceGuide } from "./career-resources";
+import { callLink, contactEmail, contactPhone, cvLink } from "./company-contact";
 import { ContactForm } from "./contact-form";
+import { Icon } from "./icon-glyph";
+import { Navigation } from "./navigation";
 import { SectorSearch } from "./sector-search";
 import { sectorId, sectors } from "./sectors";
-import { Navigation } from "./navigation";
-import { Icon } from "./icon-glyph";
-
-const photographedSectors = sectors.filter((sector) => "photo" in sector);
-const directorySectors = sectors.filter((sector) => !("photo" in sector));
 
 const services = [
-  [
-    "Recruitment",
-    "Build permanent teams or bring in contract staff for a project or busy season.",
-  ],
-  [
-    "Executive search",
-    "Find leaders with the sector experience and judgement your organisation needs.",
-  ],
-  [
-    "HR consulting",
-    "Define responsibilities, identify skills gaps and plan your next round of hiring.",
-  ],
+  {
+    title: "Permanent recruitment",
+    description: "Fill specialist and operational roles with people whose experience fits the work and the team.",
+  },
+  {
+    title: "Contract staffing",
+    description: "Bring in staff for project work, seasonal demand or a defined period of cover.",
+  },
+  {
+    title: "Executive search",
+    description: "Find senior leaders with the sector knowledge and judgement your organisation needs.",
+  },
+  {
+    title: "HR consulting",
+    description: "Define role responsibilities, identify skills gaps and plan your next round of hiring.",
+  },
+];
+
+const hiringSteps = [
+  {
+    title: "Share your requirements",
+    description: "Tell us the roles, headcount, location and expected start date.",
+  },
+  {
+    title: "Define the role",
+    description: "Discuss the essential skills, working schedule and length of the assignment.",
+  },
+  {
+    title: "Coordinate candidate interviews",
+    description: "Agree on the next steps for reviewing candidates and arranging interviews.",
+  },
 ];
 
 export default function Home() {
   return (
     <>
-      <a className="skip" href="#home">
-        Skip to content
-      </a>
+      <a className="skip" href="#home">Skip to content</a>
       <Navigation />
-      <main id="home">
-        <section className="hero wrap" aria-labelledby="hero-title">
-          <div className="hero-content">
-            <div className="hero-intro">
-              <h1 id="hero-title">Find your next role in Qatar.</h1>
+      <main id="home" tabIndex={-1}>
+        <section className="hero" aria-labelledby="hero-title">
+          <div className="wrap hero-layout" data-enter>
+            <div className="hero-copy">
+              <h1 id="hero-title">Recruitment and staffing in Qatar</h1>
               <p>
-                From engineering and healthcare to hospitality and finance, we
-                connect people with employers across {sectors.length} sectors in
-                Qatar.
+                Hire for a project or build a permanent team. Find your next role
+                with a Doha recruitment consultancy working across {sectors.length} sectors.
               </p>
-              <SectorSearch />
-            </div>
-            <div className="hero-sectors">
-              <h2>For candidates</h2>
-              <div className="sector-chips">
-                <a href="#industries">
-                  Recruitment sectors <Icon name="arrow-up-right" />
+              <div className="actions">
+                <a className="button primary" href="#jobs">
+                  Browse jobs <Icon name="arrow-right" />
                 </a>
-                <a href="#jobs">
-                  Current vacancies <Icon name="arrow-up-right" />
-                </a>
-                <a href="#apply">
-                  How to apply <Icon name="arrow-up-right" />
+                <a className="button secondary" href="#contact">
+                  Request staff <Icon name="arrow-up-right" />
                 </a>
               </div>
             </div>
-          </div>
-          <div className="hero-art">
-            <Image
-              src="/images/workplaces/careers-event.webp"
-              alt="A recruiter and candidates in conversation at a careers event"
-              fill
-              preload
-              sizes="(max-width: 760px) 100vw, 50vw"
-            />
-            <a className="guide-card" href="#hire">
-              <span>
-                <strong>Hiring in Qatar?</strong>
-                Discuss your staffing needs
-              </span>
-              <Icon name="arrow-up-right" />
-            </a>
-          </div>
-        </section>
-
-        <section id="about" className="wrap introduction">
-          <h2>
-            Your recruitment team
-            <br />
-            in West Bay.
-          </h2>
-          <p>
-            Our team in Doha works with candidates and employers across Qatar.
-            Tell us about the projects, customers or teams you’ve worked with,
-            or the skills you’re looking to hire.
-          </p>
-          <div className="about-gallery">
-            <div className="gallery-side">
-              <Image
-                src="/images/architect.webp"
-                fill
-                alt="An architect carrying drawings through a colonnade"
-                sizes="20vw"
-              />
-            </div>
-            <div className="gallery-main">
+            <div className="hero-photo photo" data-photo>
               <Image
                 src="/images/recruitment-meeting.webp"
+                alt="Three people discussing a staffing brief in a Doha office"
                 fill
-                alt="A recruitment team reviewing a staffing brief"
-                sizes="(max-width: 760px) 65vw, 42vw"
-              />
-            </div>
-            <div className="gallery-side">
-              <Image
-                src="/images/doha-waterfront.webp"
-                fill
-                alt="West Bay across the Doha waterfront"
-                sizes="20vw"
+                preload
+                sizes="(max-width: 720px) 100vw, 49vw"
               />
             </div>
           </div>
-          <a className="text-link" href="#services">
-            Our services <Icon name="arrow-right" />
-          </a>
         </section>
 
-        <section
-          id="paths"
-          className="wrap paths"
-          aria-label="Job seeker and recruiter resources"
-        >
-          <a href="#apply">
-            <Icon name="user-round" />
-            <div>
-              <h3>For job seekers</h3>
-              <p>
-                Prepare a CV that shows what you do and what you have delivered
-                in your field.
-              </p>
-            </div>
-            <Icon name="arrow-up-right" />
-          </a>
-          <a href="#hire">
-            <Icon name="briefcase-business" />
-            <div>
-              <h3>For employers</h3>
-              <p>Describe the role, location and experience your team needs.</p>
-            </div>
-            <Icon name="arrow-up-right" />
-          </a>
-        </section>
-
-        <section
-          id="industries"
-          className="sectors"
-          aria-labelledby="sectors-heading"
-        >
-          <div className="wrap">
-            <div className="sectors-heading">
-              <h2 id="sectors-heading">Sectors we recruit for</h2>
-              <a className="text-link" href="#contact">
-                Discuss a staffing need <Icon name="arrow-right" />
-              </a>
-            </div>
-            <dl className="sector-features">
-              {photographedSectors.map((sector, index) => (
-                <div
-                  className="sector-feature"
-                  key={sector.name}
-                  id={sectorId(sector.name)}
-                  tabIndex={-1}
-                >
-                  <dt>
-                    <span className="sector-photo">
-                      <Image
-                        src={sector.photo}
-                        alt=""
-                        fill
-                        sizes={
-                          index === 0
-                            ? "(max-width: 860px) 95vw, 50vw"
-                            : "(max-width: 860px) 43vw, 24vw"
-                        }
-                      />
-                    </span>
-                    {sector.name}
-                  </dt>
-                  <dd>{sector.roles}</dd>
-                </div>
-              ))}
-            </dl>
-            <dl className="sector-list">
-              {directorySectors.map((sector) => (
-                <div key={sector.name} id={sectorId(sector.name)} tabIndex={-1}>
-                  <dt>{sector.name}</dt>
-                  <dd>{sector.roles}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
-
-        <WorkplaceGallery />
-
-        <div className="opportunities">
-          <div className="wrap opportunity-grid">
-            <section id="categories">
-              <h2>Prepare your CV.</h2>
-              <p className="lead">
-                Choose your field to see what to highlight in your application.
-              </p>
-              <div className="categories">
-                {sectors.map((field) => (
-                  <details key={field.name} name="job-category">
-                    <summary>
-                      {field.name}
-                      <i className="plus" aria-hidden="true" />
-                    </summary>
-                    <p>
-                      {field.applicationTip} <a href="#apply">How to apply</a>
-                    </p>
-                  </details>
-                ))}
+        <section id="paths" className="audiences" aria-label="Job seekers and employers">
+          <div className="wrap audience-grid">
+            <div className="audience">
+              <Icon name="user-round" />
+              <div>
+                <h2>For job seekers</h2>
+                <p>Check vacancies, prepare your application or share your CV with our team.</p>
+                <a className="text-link" href="#apply">Explore candidate resources <Icon name="arrow-right" /></a>
               </div>
-            </section>
-            <section id="jobs" className="jobs">
-              <h2>Current vacancies</h2>
-              <p>
-                No vacancies are listed at the moment. Contact our Doha team
-                about opportunities in your field.
-              </p>
-              <a className="text-link" href="#contact">
-                Enquire about a role <Icon name="arrow-right" />
-              </a>
-            </section>
-          </div>
-        </div>
-
-        <InterviewGuide />
-
-        <section id="services" className="services">
-          <div className="wrap">
-            <h2>How we help employers hire.</h2>
-            <div className="service-list">
-              {services.map(([name, detail]) => (
-                <div className="service" key={name}>
-                  <h3>{name}</h3>
-                  <p>{detail}</p>
-                </div>
-              ))}
+            </div>
+            <div className="audience">
+              <Icon name="briefcase-business" />
+              <div>
+                <h2>For employers</h2>
+                <p>Get recruitment and staffing support for permanent hires and contract roles.</p>
+                <a className="text-link" href="#services">Explore recruitment services <Icon name="arrow-right" /></a>
+              </div>
             </div>
           </div>
         </section>
 
-        <StaffingBrief />
+        <section id="about" className="wrap section about" aria-labelledby="about-title">
+          <div className="photo about-photo" data-photo>
+            <Image src="/images/doha-waterfront.webp" alt="Doha’s West Bay skyline across the waterfront" fill sizes="(max-width: 720px) 100vw, 46vw" />
+          </div>
+          <div className="section-copy">
+            <h2 id="about-title">About Talent Bridge</h2>
+            <p className="lead">Talent Bridge for Consulting is a recruitment and HR consultancy based in West Bay, Doha.</p>
+            <p>
+              We work with employers and job seekers across Qatar. From hospitals and engineering projects to hotels and schools,
+              we consider the team, the working environment and the experience each role calls for.
+            </p>
+            <a className="text-link" href="#industries">See the sectors we serve <Icon name="arrow-right" /></a>
+          </div>
+        </section>
 
-        <div className="guides wrap">
-          <section id="apply">
-            <h2>How to apply</h2>
-            <ol>
-              <li>
-                Choose the role, sector and type of workplace you are interested
-                in.
+        <section id="services" className="section services" aria-labelledby="services-title">
+          <div className="wrap service-layout">
+            <div className="section-copy">
+              <h2 id="services-title">Recruitment and HR services</h2>
+              <p className="lead">Support for a single hire, a project team or your longer-term staffing plans.</p>
+              <a className="button primary" href="#contact">Discuss your hiring needs <Icon name="arrow-up-right" /></a>
+            </div>
+            <ul className="service-list">
+              {services.map(({ title, description }) => (
+                <li key={title}>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section id="industries" className="wrap section industries" aria-labelledby="industries-title">
+          <div className="industries-heading">
+            <div className="section-copy">
+              <h2 id="industries-title">Industries we serve</h2>
+              <p>Explore {sectors.length} recruitment sectors and the types of roles we cover.</p>
+            </div>
+            <SectorSearch />
+          </div>
+          <ul className="industry-photos" aria-label="Featured sectors">
+            {sectors.filter((sector) => "photo" in sector).map((sector) => (
+              <li key={sector.name}>
+                <a href={`#${sectorId(sector.name)}`}>
+                  <span className="photo" data-photo>
+                    <Image src={sector.photo} alt="" fill sizes="(max-width: 520px) 100vw, 32vw" />
+                  </span>
+                  <span>{sector.name} <Icon name="arrow-up-right" /></span>
+                </a>
               </li>
-              <li>
-                Include your qualifications, recent responsibilities and a
-                relevant achievement in your CV.
+            ))}
+          </ul>
+          <dl className="sector-directory">
+            {sectors.map(({ name, roles }) => (
+              <div key={name} id={sectorId(name)} tabIndex={-1}>
+                <dt>{name}</dt>
+                <dd>{roles}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section id="apply" className="section candidates" aria-labelledby="candidate-title">
+          <div className="wrap">
+            <div className="candidate-layout">
+              <div className="section-copy">
+                <h2 id="candidate-title">Careers in Qatar</h2>
+                <p className="lead">
+                  Send your CV with the role you are looking for, your relevant experience and when you can start.
+                </p>
+                <a className="button primary" href={cvLink}>Email your CV <Icon name="arrow-up-right" /></a>
+                <div id="jobs" className="vacancies" tabIndex={-1}>
+                  <h3>Current vacancies</h3>
+                  <p>No vacancies are listed at the moment.</p>
+                  <a className="text-link" href="#contact">Enquire about opportunities <Icon name="arrow-right" /></a>
+                </div>
+              </div>
+              <div className="photo candidate-photo" data-photo>
+                <Image src="/images/workplaces/interview.webp" alt="A candidate discussing a work sample during an interview" fill sizes="(max-width: 720px) 100vw, 46vw" />
+              </div>
+            </div>
+            <div className="resources">
+              <CvGuide />
+              <InterviewGuide />
+              <WorkplaceGuide />
+            </div>
+          </div>
+        </section>
+
+        <section id="hire" className="wrap section hiring" aria-labelledby="hiring-title">
+          <div className="section-copy">
+            <h2 id="hiring-title">How to request staff</h2>
+            <p className="lead">Start with what the hire needs to do and when you need someone in place.</p>
+          </div>
+          <ol className="hiring-steps">
+            {hiringSteps.map(({ title, description }) => (
+              <li key={title}>
+                <h3>{title}</h3>
+                <p>{description}</p>
               </li>
-              <li>Contact the team to discuss opportunities.</li>
-            </ol>
-            <a className="text-link" href="#contact">
-              Candidate enquiries <Icon name="arrow-right" />
-            </a>
-          </section>
-          <section id="hire">
-            <h2>How to request staff</h2>
-            <ol>
-              <li>
-                Tell us which team is hiring, how many people you need and which
-                skills are essential.
-              </li>
-              <li>
-                Include the work location, schedule and expected start date.
-              </li>
-              <li>Discuss the staffing brief with our recruitment team.</li>
-            </ol>
-            <a className="text-link" href="#contact">
-              Staffing enquiries <Icon name="arrow-right" />
-            </a>
-          </section>
-        </div>
+            ))}
+          </ol>
+          <StaffingBrief />
+          <a className="text-link" href="#contact">Send a staffing enquiry <Icon name="arrow-right" /></a>
+        </section>
+
         <ContactForm />
       </main>
       <footer className="site-footer">
-        <section className="footer-contact" aria-labelledby="contact-title">
-          <Image src="/images/doha-blue-hour.webp" alt="" fill sizes="100vw" />
-          <div className="wrap footer-contact-inner">
-            <h2 id="contact-title">
-              Talk to our
-              <br />
-              Doha team.
-            </h2>
-            <a className="button footer-call" href="tel:+97450218892">
-              <Icon name="phone" /> +974 5021 8892
-            </a>
-          </div>
-        </section>
         <div className="wrap footer-directory">
           <div className="footer-identity">
-            <a
-              className="brand"
-              aria-label="Talent Bridge for Consulting home"
-              href="#home"
-            >
-              <BrandLogo />
-            </a>
-            <address>West Bay, Doha, Qatar</address>
+            <a className="brand" href="#home"><BrandLogo /></a>
+            <p>West Bay, Doha, Qatar</p>
           </div>
-          <nav aria-label="Job seeker footer links">
-            <h3>For job seekers</h3>
+          <nav aria-label="Footer navigation">
+            <h2>Talent Bridge</h2>
+            <a href="#about">About us</a>
+            <a href="#services">Services</a>
+            <a href="#industries">Industries</a>
+          </nav>
+          <nav aria-label="Footer recruitment links">
+            <h2>Recruitment</h2>
             <a href="#jobs">Current vacancies</a>
-            <a href="#categories">CV guide by sector</a>
-            <a href="#interview">Interview preparation</a>
-            <a href="#apply">How to apply</a>
+            <a href="#apply">Candidate resources</a>
+            <a href="#hire">Employer enquiries</a>
           </nav>
-          <nav aria-label="Recruiter footer links">
-            <h3>For employers</h3>
-            <a href="#services">Hiring services</a>
-            <a href="#industries">Recruitment sectors</a>
-            <a href="#staffing-brief">Example staffing brief</a>
-            <a href="#hire">Request staff</a>
-          </nav>
+          <div className="footer-contact">
+            <h2>Contact</h2>
+            <a href={callLink}>{contactPhone}</a>
+            <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+          </div>
         </div>
-        <div className="wrap footer-base">
-          <small>© Talent Bridge for Consulting</small>
-          <a className="text-link" href="#home">
-            Back to top <Icon name="arrow-up-right" />
-          </a>
-        </div>
+        <div className="wrap footer-end">© Talent Bridge for Consulting</div>
       </footer>
     </>
   );

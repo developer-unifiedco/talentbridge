@@ -1,6 +1,7 @@
 "use client";
 
 import { BrandLogo } from "./brand-logo";
+import { callLink, contactEmail, contactPhone } from "./company-contact";
 import { Icon } from "./icon-glyph";
 import { useState, useRef, useEffect } from "react";
 import {
@@ -15,14 +16,14 @@ const audiences = [
     name: "Job seekers",
     links: [
       ["Current vacancies", "jobs"],
-      ["Workplaces", "workplaces"],
-      ["CV guide by sector", "categories"],
+      ["Careers in Qatar", "apply"],
+      ["CV guidance by sector", "categories"],
       ["Interview preparation", "interview"],
-      ["Application guide", "apply"],
+      ["Workplace questions", "workplaces"],
     ],
   },
   {
-    name: "Recruiters",
+    name: "Employers",
     links: [
       ["Recruitment services", "services"],
       ["Recruitment sectors", "industries"],
@@ -63,7 +64,16 @@ export function Navigation() {
         }
       }}
     >
-      <div className="header-inner">
+      <div className="utility-bar">
+        <div className="wrap utility-inner">
+          <span>Doha, Qatar</span>
+          <div className="utility-links">
+            <a className="utility-email" href={`mailto:${contactEmail}`}>{contactEmail}</a>
+            <a href={callLink}><Icon name="phone" /> {contactPhone}</a>
+          </div>
+        </div>
+      </div>
+      <div className="wrap header-inner">
         <a
           className="brand"
           aria-label="Talent Bridge for Consulting home"
@@ -97,6 +107,7 @@ export function Navigation() {
             <a href="#services" onClick={close}>
               Services
             </a>
+            <a href="#industries" onClick={close}>Industries</a>
             {audiences.map((group) => (
               <div className="nav-group" key={group.name}>
                 <Popover
@@ -130,7 +141,7 @@ export function Navigation() {
               </div>
             ))}
           </div>
-          <a className="contact-link" href="#contact" onClick={close}>
+          <a className="button primary" href="#contact" onClick={close}>
             Contact us <Icon name="arrow-up-right" />
           </a>
         </nav>

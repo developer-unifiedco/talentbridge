@@ -1,11 +1,13 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Talent Bridge for Consulting | Recruitment Across Qatar",
+  title: "Recruitment and Staffing in Qatar | Talent Bridge",
   description:
-    "Explore roles across 12 sectors in Qatar. Contact our Doha team for recruitment, executive search and HR consulting.",
+    "Talent Bridge for Consulting offers recruitment, contract staffing, executive search and HR consulting across 12 sectors in Qatar.",
 };
+
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({
   children,
