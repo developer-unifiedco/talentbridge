@@ -25,6 +25,7 @@ export const sectors = [
   },
   {
     name: "IT and technology",
+    photo: "/images/workplaces/technology.webp",
     roles:
       "Software developers, data analysts, cybersecurity specialists and cloud architects.",
     applicationTip:
@@ -32,18 +33,21 @@ export const sectors = [
   },
   {
     name: "Finance and accounting",
+    photo: "/images/sectors/finance.webp",
     roles: "Accountants, auditors, finance managers and financial analysts.",
     applicationTip:
       "Include the reporting cycles you managed, the accounting systems you used and the scope of your budget or portfolio.",
   },
   {
     name: "Legal",
+    photo: "/images/sectors/legal.webp",
     roles: "Lawyers, legal assistants, paralegals and compliance officers.",
     applicationTip:
       "Describe your practice areas, jurisdictions and responsibilities while keeping client details confidential.",
   },
   {
     name: "Marketing and sales",
+    photo: "/images/sectors/marketing.webp",
     roles:
       "Brand managers, digital marketers, account executives and sales representatives.",
     applicationTip:
@@ -51,6 +55,7 @@ export const sectors = [
   },
   {
     name: "Education",
+    photo: "/images/workplaces/school.webp",
     roles:
       "Teachers, lecturers, school administrators and curriculum specialists.",
     applicationTip:
@@ -58,18 +63,21 @@ export const sectors = [
   },
   {
     name: "Construction and real estate",
+    photo: "/images/architect.webp",
     roles: "Site managers, architects, quantity surveyors and property agents.",
     applicationTip:
       "Identify the project type, delivery stage and your part in site coordination, cost control or property transactions.",
   },
   {
     name: "Retail and sales",
+    photo: "/images/sectors/retail.webp",
     roles: "Store managers, sales associates, buyers and merchandisers.",
     applicationTip:
       "Include the store format, product range and responsibilities for stock, sales or team supervision.",
   },
   {
     name: "Oil and gas",
+    photo: "/images/sectors/oil-and-gas.webp",
     roles:
       "Petroleum engineers, field operators, drilling engineers and safety specialists.",
     applicationTip:
@@ -77,6 +85,7 @@ export const sectors = [
   },
   {
     name: "Marine and offshore",
+    photo: "/images/workplaces/port.webp",
     roles:
       "Marine engineers, deck officers, offshore technicians and marine surveyors.",
     applicationTip:

@@ -1,37 +1,12 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from "@ui-sdk/react/popover";
 import { BrandLogo } from "./brand-logo";
 import { callLink, contactEmail, contactPhone } from "./company-contact";
 import { Icon } from "./icon-glyph";
-import { useState, useRef, useEffect } from "react";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTitle,
-  PopoverTrigger,
-} from "@ui-sdk/react/popover";
-
-const audiences = [
-  {
-    name: "Job seekers",
-    links: [
-      ["Current vacancies", "jobs"],
-      ["Careers in Qatar", "apply"],
-      ["CV guidance by sector", "categories"],
-      ["Interview preparation", "interview"],
-      ["Workplace questions", "workplaces"],
-    ],
-  },
-  {
-    name: "Employers",
-    links: [
-      ["Recruitment services", "services"],
-      ["Recruitment sectors", "industries"],
-      ["Example staffing brief", "staffing-brief"],
-      ["Request staff", "hire"],
-    ],
-  },
-];
+import { audiences } from "./recruitment";
 
 export function Navigation() {
   const [mobile, setMobile] = useState(false);
@@ -46,11 +21,18 @@ export function Navigation() {
 
   useEffect(() => {
     if (!mobile) return;
+
     function dismiss(event: PointerEvent) {
       if (!header.current?.contains(event.target as Node)) close();
     }
+
+    const desktop = window.matchMedia("(min-width: 901px)");
     document.addEventListener("pointerdown", dismiss);
-    return () => document.removeEventListener("pointerdown", dismiss);
+    desktop.addEventListener("change", close);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      desktop.removeEventListener("change", close);
+    };
   }, [mobile]);
 
   return (
@@ -58,7 +40,7 @@ export function Navigation() {
       className="header"
       ref={header}
       onKeyDown={(event) => {
-        if (event.key === "Escape" && mobile && !audience) {
+        if (event.key === "Escape" && !event.defaultPrevented && mobile && !audience) {
           close();
           toggle.current?.focus();
         }
@@ -74,15 +56,11 @@ export function Navigation() {
         </div>
       </div>
       <div className="wrap header-inner">
-        <a
-          className="brand"
-          aria-label="Talent Bridge for Consulting home"
-          href="#home"
-          onClick={close}
-        >
+        <a className="brand" aria-label="Talent Bridge for Consulting home" href="#home" onClick={close}>
           <BrandLogo />
         </a>
         <button
+          type="button"
           className="mobile-toggle"
           ref={toggle}
           aria-expanded={mobile}
@@ -93,25 +71,17 @@ export function Navigation() {
           }}
         >
           {mobile ? "Close" : "Menu"}
-          <b aria-hidden="true" className="chevron" />
+          <span aria-hidden="true" className="chevron" />
         </button>
-        <nav
-          id="main-nav"
-          className={mobile ? "nav open" : "nav"}
-          aria-label="Main navigation"
-        >
+        <nav id="main-nav" className={mobile ? "nav open" : "nav"} aria-label="Main navigation">
           <div className="nav-links">
-            <a href="#about" onClick={close}>
-              About
-            </a>
-            <a href="#services" onClick={close}>
-              Services
-            </a>
-            <a href="#industries" onClick={close}>Industries</a>
             {audiences.map((group) => (
               <div className="nav-group" key={group.name}>
                 <Popover
                   open={audience === group.name}
+                  openOnHover={!mobile}
+                  delay={120}
+                  closeDelay={180}
                   onOpenChange={(open) =>
                     setAudience((current) =>
                       open ? group.name : current === group.name ? "" : current,
@@ -120,30 +90,34 @@ export function Navigation() {
                 >
                   <PopoverTrigger className="nav-trigger">
                     {group.name}
-                    <b className="chevron" aria-hidden="true" />
+                    <span className="chevron" aria-hidden="true" />
                   </PopoverTrigger>
-                  <PopoverContent
-                    className="nav-panel"
-                    align="start"
-                    sideOffset={8}
-                  >
-                    <PopoverTitle className="sr-only">
-                      {group.name}
-                    </PopoverTitle>
-                    {group.links.map(([label, id]) => (
-                      <a key={id} href={"#" + id} onClick={close}>
-                        {label}
-                        <Icon name="arrow-up-right" />
-                      </a>
-                    ))}
+                  <PopoverContent className="nav-panel" inline>
+                    <PopoverTitle className="sr-only">{group.name}</PopoverTitle>
+                    <div className="nav-panel-groups">
+                      {group.groups.map(({ title, links }) => (
+                        <div key={title} className="nav-panel-group">
+                          <p>{title}</p>
+                          <ul>
+                            {links.map(({ label, href }) => (
+                              <li key={href}><a href={href} onClick={close}>{label}</a></li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                    <Link className="nav-panel-feature" href={group.featured.href} onClick={close}>
+                      {group.featured.label} <Icon name="arrow-right" />
+                    </Link>
                   </PopoverContent>
                 </Popover>
               </div>
             ))}
+            <a href="#services" onClick={close}>Services</a>
+            <a href="#industries" onClick={close}>Industries</a>
+            <a href="#about" onClick={close}>About</a>
           </div>
-          <a className="button primary" href="#contact" onClick={close}>
-            Contact us <Icon name="arrow-up-right" />
-          </a>
+          <a className="button primary" href="#contact" onClick={close}>Contact us <Icon name="arrow-up-right" /></a>
         </nav>
       </div>
     </header>

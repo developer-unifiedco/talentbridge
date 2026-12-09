@@ -29,8 +29,14 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Candidate applications
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Candidates submit their details and a PDF résumé (up to 5 MB) at `/apply`. The form confirms receipt with an application reference. The Node.js 22 server keeps submissions and CVs together in a private SQLite database. Docker Compose stores it in the `candidate-data` volume. When running directly, the server uses `.data` or `TALENTBRIDGE_DATA_DIR` if set. Mount and back up the data directory on a persistent filesystem for any deployment.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Staff with server access can list applications, look up a reference or download the associated PDF from the Docker service. Treat exported details and CVs as private candidate data.
+
+```sh
+docker compose exec -T web node scripts/candidates.mjs list
+docker compose exec -T web node scripts/candidates.mjs show <reference>
+docker compose exec -T web node scripts/candidates.mjs cv <reference> > candidate.pdf
+```

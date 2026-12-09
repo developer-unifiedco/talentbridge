@@ -16,11 +16,12 @@ export function ContactForm() {
   }
 
   return (
-    <section id="contact" className="section contact-section" aria-labelledby="contact-heading">
+    <section id="contact" className="section contact-section" aria-labelledby="contact-heading" tabIndex={-1}>
       <div className="wrap enquiry-layout">
         <div className="section-copy">
           <h2 id="contact-heading">Talk to our Doha team</h2>
           <p className="lead">Tell us who you need to hire or what kind of role you’re looking for.</p>
+          <p>For staffing requests, include the job title, required headcount and preferred start date. For career enquiries, tell us the roles you’re interested in and when you’re available.</p>
           <div className="contact-methods">
             <a className="text-link" href={callLink}><Icon name="phone" /> {contactPhone}</a>
             <a className="text-link" href={`mailto:${contactEmail}`}>{contactEmail}</a>

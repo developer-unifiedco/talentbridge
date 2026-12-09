@@ -13,11 +13,11 @@ export function SectorSearch() {
     setQuery(input.current?.value.trim() ?? "");
   }
 
-  const matches = query
-    ? sectors.filter(({ name, roles }) =>
-        `${name} ${roles}`.toLowerCase().includes(query.toLowerCase()),
-      )
-    : [];
+  const terms = query.toLowerCase().split(/\s+/);
+  const matches = query ? sectors.filter(({ name, roles }) => {
+    const text = `${name} ${roles}`.toLowerCase();
+    return terms.every((term) => text.includes(term));
+  }) : [];
 
   return (
     <div
@@ -31,13 +31,13 @@ export function SectorSearch() {
     >
       <form role="search" aria-label="Recruitment sectors" action="#industries" onSubmit={search}>
         <label className="search-label">
-          Search roles or sectors
+          Search roles or industries
           <input
             ref={input}
             name="role"
             type="search"
             autoComplete="off"
-            placeholder="e.g. nurses…"
+            placeholder="e.g. project engineer…"
             onChange={() => setQuery("")}
           />
         </label>
@@ -51,10 +51,11 @@ export function SectorSearch() {
         </p>
         {matches.length > 0 && (
           <ul>
-            {matches.map(({ name }) => (
+            {matches.map(({ name, roles }) => (
               <li key={name}>
                 <a href={`#${sectorId(name)}`} onClick={() => setQuery("")}>
-                  {name} <Icon name="arrow-up-right" />
+                  <span>{name}<small>{roles}</small></span>
+                  <Icon name="arrow-up-right" />
                 </a>
               </li>
             ))}

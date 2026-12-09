@@ -7,8 +7,12 @@ services:
       - .:/app
       - /app/node_modules
       - /app/.next
+      - candidate-data:/data
     environment:
       - WATCHPACK_POLLING=true
+      - TALENTBRIDGE_DATA_DIR=/data
+volumes:
+  candidate-data:
 networks:
   default:
     name: devnet
